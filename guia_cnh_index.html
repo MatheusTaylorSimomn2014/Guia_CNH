@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia CNH — Aprovação no DETRAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ========== RESET & VARIABLES ========== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#F0F4F8;
+  --surface:#FFFFFF;
+  --surface2:#F7FAFC;
+  --border:#DCE4EF;
+  --text:#1A2332;
+  --text2:#4A5568;
+  --text3:#718096;
+  --primary:#1565C0;
+  --primary-light:#1E88E5;
+  --primary-bg:#E3F0FF;
+  --green:#1B7F5A;
+  --green-bg:#E6F7F0;
+  --red:#C0392B;
+  --red-bg:#FDECEA;
+  --yellow:#B45309;
+  --yellow-bg:#FEF3C7;
+  --orange:#C2410C;
+  --orange-bg:#FFF0E5;
+  --purple:#6D28D9;
+  --purple-bg:#EDE9FE;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06);
+  --shadow-lg:0 4px 24px rgba(0,0,0,.12);
+  --radius:14px;
+  --radius-sm:8px;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+
+[data-theme="dark"]{
+  --bg:#0F1923;
+  --surface:#182433;
+  --surface2:#1E2E42;
+  --border:#2A3F58;
+  --text:#E8EFF8;
+  --text2:#A8BBCD;
+  --text3:#6B8499;
+  --primary:#4DA3FF;
+  --primary-light:#74B9FF;
+  --primary-bg:#0E2340;
+  --green:#2DD4A4;
+  --green-bg:#0A2920;
+  --red:#F87171;
+  --red-bg:#2A0F0F;
+  --yellow:#FCD34D;
+  --yellow-bg:#2A1E00;
+  --orange:#FB923C;
+  --orange-bg:#2A1200;
+  --purple:#A78BFA;
+  --purple-bg:#1E1040;
+  --shadow:0 1px 3px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.2);
+  --shadow-lg:0 4px 24px rgba(0,0,0,.4);
+}
+
+body{background:var(--bg);color:var(--text);transition:background .3s,color .3s;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit}
+
+/* ========== HEADER ========== */
+.header{
+  background:linear-gradient(135deg,#0D47A1 0%,#1565C0 50%,#1976D2 100%);
+  padding:28px 20px 24px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+[data-theme="dark"] .header{background:linear-gradient(135deg,#0A1628 0%,#0E2340 50%,#102A50 100%)}
+.header::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.header-inner{position:relative;z-index:1;max-width:800px;margin:0 auto}
+.header-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:14px}
+.header h1{color:#fff;font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;line-height:1.15;margin-bottom:8px}
+.header h1 span{color:#90CAF9}
+.header p{color:rgba(255,255,255,.82);font-size:.95rem;max-width:520px;margin:0 auto 20px}
+.header-stats{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.stat-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 16px;color:#fff;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:7px}
+.stat-chip i{opacity:.8;font-size:.9rem}
+
+/* ========== DARK TOGGLE ========== */
+.dark-btn{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:.2s;z-index:10}
+.dark-btn:hover{background:rgba(255,255,255,.25)}
+
+/* ========== NAV TABS ========== */
+.nav-wrap{background:var(--surface);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nav-tabs{display:flex;overflow-x:auto;gap:0;max-width:900px;margin:0 auto;padding:0 12px;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{flex:none;padding:14px 18px;font-size:.85rem;font-weight:600;color:var(--text3);border:none;background:none;border-bottom:3px solid transparent;transition:.2s;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.nav-tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+.nav-tab:hover:not(.active){color:var(--text2)}
+.nav-tab i{font-size:.9rem}
+
+/* ========== MAIN CONTAINER ========== */
+.main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+
+/* ========== SECTION PANELS ========== */
+.section-panel{display:none}
+.section-panel.active{display:block}
+
+/* ========== TOPIC CARDS ========== */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:24px}
+.topic-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:.2s}
+.topic-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.card-tag{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:10px}
+.card-tag.blue{background:var(--primary-bg);color:var(--primary)}
+.card-tag.green{background:var(--green-bg);color:var(--green)}
+.card-tag.red{background:var(--red-bg);color:var(--red)}
+.card-tag.yellow{background:var(--yellow-bg);color:var(--yellow)}
+.card-tag.orange{background:var(--orange-bg);color:var(--orange)}
+.card-tag.purple{background:var(--purple-bg);color:var(--purple)}
+.topic-card h3{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:10px;line-height:1.3}
+.topic-card p,.topic-card li{font-size:.875rem;color:var(--text2);line-height:1.6}
+.topic-card ul{list-style:none;padding:0}
+.topic-card ul li{padding:4px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:7px}
+.topic-card ul li:last-child{border-bottom:none}
+.topic-card ul li::before{content:'›';color:var(--primary);font-weight:700;flex-shrink:0;margin-top:1px}
+.pill-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.pill{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:4px 11px;font-size:.76rem;font-weight:600;color:var(--text2)}
+.pill.highlight{background:var(--primary-bg);border-color:transparent;color:var(--primary)}
+
+/* ========== ALERT BOX ========== */
+.alert{background:var(--yellow-bg);border-left:4px solid var(--yellow);border-radius:var(--radius-sm);padding:14px 16px;margin:16px 0;display:flex;gap:10px;align-items:flex-start;font-size:.875rem;color:var(--yellow);font-weight:600}
+.alert.green{background:var(--green-bg);border-left-color:var(--green);color:var(--green)}
+.alert.red{background:var(--red-bg);border-left-color:var(--red);color:var(--red)}
+.alert.blue{background:var(--primary-bg);border-left-color:var(--primary);color:var(--primary)}
+
+/* ========== TABLE ========== */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1.5px solid var(--border);box-shadow:var(--shadow);margin:14px 0}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:.84rem}
+thead th{background:var(--primary);color:#fff;padding:11px 14px;text-align:left;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface2)}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:.73rem;font-weight:700}
+.badge-green{background:var(--green-bg);color:var(--green)}
+.badge-red{background:var(--red-bg);color:var(--red)}
+.badge-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.badge-orange{background:var(--orange-bg);color:var(--orange)}
+.badge-blue{background:var(--primary-bg);color:var(--primary)}
+
+/* ========== SECTION HEADINGS ========== */
+.section-title{font-size:1.3rem;font-weight:800;color:var(--text);margin:28px 0 14px;display:flex;align-items:center;gap:10px;border-left:4px solid var(--primary);padding-left:14px}
+.section-subtitle{font-size:.9rem;color:var(--text3);margin:-8px 0 16px 18px}
+
+/* ========== SIMULADO ========== */
+.sim-header{background:linear-gradient(135deg,var(--primary) 0%,#0288D1 100%);border-radius:var(--radius);padding:24px;margin-bottom:20px;text-align:center;color:#fff}
+[data-theme="dark"] .sim-header{background:linear-gradient(135deg,#0E2340 0%,#0A2A40 100%);border:1px solid var(--border)}
+.sim-header h2{font-size:1.4rem;font-weight:800;margin-bottom:6px}
+.sim-header p{opacity:.85;font-size:.9rem}
+.sim-mode-btns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.sim-mode-btn{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.3);color:#fff;padding:10px 22px;border-radius:10px;font-weight:700;font-size:.9rem;transition:.2s}
+.sim-mode-btn:hover,.sim-mode-btn.active{background:rgba(255,255,255,.32)}
+.sim-mode-btn.start-btn{background:#fff;color:var(--primary);border-color:#fff}
+.sim-mode-btn.start-btn:hover{background:#E3F0FF}
+
+/* question card */
+.q-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.q-num{font-size:.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.q-num .diff-badge{font-size:.7rem;padding:2px 8px;border-radius:10px;font-weight:700}
+.diff-facil{background:#D1FAE5;color:#065F46}
+.diff-medio{background:#FEF3C7;color:#92400E}
+.diff-dificil{background:#FEE2E2;color:#991B1B}
+[data-theme="dark"] .diff-facil{background:#0A2920;color:#2DD4A4}
+[data-theme="dark"] .diff-medio{background:#2A1E00;color:#FCD34D}
+[data-theme="dark"] .diff-dificil{background:#2A0F0F;color:#F87171}
+.q-text{font-size:.97rem;font-weight:600;color:var(--text);line-height:1.5;margin-bottom:18px}
+.q-options{display:flex;flex-direction:column;gap:9px}
+.q-opt{background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:13px 16px;font-size:.88rem;color:var(--text2);text-align:left;transition:.2s;display:flex;align-items:center;gap:11px}
+.q-opt::before{content:'';width:20px;height:20px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;transition:.2s}
+.q-opt:hover:not(:disabled){background:var(--primary-bg);border-color:var(--primary);color:var(--primary)}
+.q-opt:hover:not(:disabled)::before{border-color:var(--primary)}
+.q-opt.correct{background:var(--green-bg);border-color:var(--green);color:var(--green);font-weight:600}
+.q-opt.correct::before{background:var(--green);border-color:var(--green);content:'✓';color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.q-opt.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.q-opt.wrong::before{background:var(--red);border-color:var(--red);content:'✗';color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.q-opt:disabled{cursor:not-allowed;opacity:.75}
+.q-explanation{background:var(--primary-bg);border-radius:var(--radius-sm);padding:14px 16px;margin-top:14px;font-size:.875rem;color:var(--primary);font-weight:500;display:none;border-left:4px solid var(--primary);animation:fadeIn .3s ease}
+.q-explanation.visible{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:10px}
+.btn{padding:11px 22px;border-radius:10px;font-weight:700;font-size:.88rem;border:none;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-light)}
+.btn-secondary{background:var(--surface2);border:1.5px solid var(--border);color:var(--text2)}
+.btn-secondary:hover{background:var(--border)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{opacity:.9}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.progress-bar-wrap{background:var(--border);border-radius:20px;height:7px;margin-bottom:8px;overflow:hidden}
+.progress-bar{background:linear-gradient(90deg,var(--primary),#0288D1);height:100%;border-radius:20px;transition:width .4s ease}
+.q-counter{font-size:.82rem;color:var(--text3);font-weight:600}
+
+/* result card */
+.result-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:32px 24px;text-align:center;box-shadow:var(--shadow-lg)}
+.result-score{font-size:4rem;font-weight:800;line-height:1;margin:8px 0 4px}
+.result-score.great{color:var(--green)}
+.result-score.ok{color:var(--yellow)}
+.result-score.bad{color:var(--red)}
+.result-label{font-size:1rem;color:var(--text3);margin-bottom:20px}
+.result-detail{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:16px 0}
+.r-stat{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 20px;min-width:90px}
+.r-stat .rn{font-size:1.6rem;font-weight:800}
+.r-stat .rl{font-size:.75rem;color:var(--text3);font-weight:600;text-transform:uppercase}
+.r-stat.green .rn{color:var(--green)}
+.r-stat.red .rn{color:var(--red)}
+
+/* ========== SPEED LIMITS TABLE ========== */
+.speed-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin:14px 0}
+.speed-card-head{background:var(--primary);color:#fff;padding:12px 16px;font-weight:700;font-size:.88rem;display:flex;align-items:center;gap:8px}
+[data-theme="dark"] .speed-card-head{background:#0E2340}
+
+/* ========== EMERGENCY NUMBERS ========== */
+.emerg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:14px 0}
+.emerg-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:18px 14px;text-align:center;box-shadow:var(--shadow)}
+.emerg-num{font-size:2.2rem;font-weight:800;color:var(--primary);line-height:1}
+.emerg-label{font-size:.78rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+.emerg-icon{font-size:1.5rem;margin-bottom:8px;display:block}
+
+/* ========== INFRACTION TABLE TOGGLE ========== */
+.collapsible{width:100%;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:none;margin:6px 0;overflow:hidden}
+.coll-trigger{width:100%;background:var(--surface2);border:none;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--text2);transition:.2s}
+.coll-trigger:hover{background:var(--primary-bg);color:var(--primary)}
+.coll-trigger i{transition:.3s}
+.coll-trigger.open i{transform:rotate(180deg)}
+.coll-body{display:none;padding:14px 16px;background:var(--surface);border-top:1px solid var(--border);font-size:.86rem;color:var(--text2);line-height:1.7}
+.coll-body.open{display:block}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:600px){
+  .topic-grid{grid-template-columns:1fr}
+  .main{padding:16px 12px 60px}
+  .nav-tab{padding:13px 14px;font-size:.8rem}
+  .sim-header{padding:18px}
+  .q-card{padding:16px}
+  .btn{padding:10px 16px;font-size:.84rem}
+  .header h1{font-size:1.5rem}
+}
+
+/* ========== SCROLL PROGRESS ========== */
+.scroll-prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--primary),#0288D1);z-index:999;width:0%;transition:width .1s linear}
+
+/* ========== TOAST ========== */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:14px 18px;box-shadow:var(--shadow-lg);font-size:.88rem;font-weight:600;color:var(--text);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;z-index:999}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast i{font-size:1.1rem}
+
+/* QUICK REFERENCE PANEL */
+.quick-ref{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.quick-ref{grid-template-columns:1fr}}
+.qr-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.qr-card h4{font-size:.85rem;font-weight:800;color:var(--text);margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:7px}
+.qr-item{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.qr-item:last-child{border-bottom:none}
+.qr-item span:first-child{color:var(--text2)}
+.qr-item span:last-child{font-weight:700;color:var(--text);background:var(--surface2);border:1px solid var(--border);padding:2px 8px;border-radius:6px;font-size:.78rem}
+
+/* mini quiz mode */
+.quiz-selector{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px}
+.quiz-selector h3{font-size:1rem;font-weight:700;margin-bottom:14px;color:var(--text)}
+.mode-cards{display:flex;gap:12px;flex-wrap:wrap}
+.mode-card{flex:1;min-width:130px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:14px;text-align:center;cursor:pointer;transition:.2s}
+.mode-card:hover,.mode-card.sel{background:var(--primary-bg);border-color:var(--primary)}
+.mode-card i{font-size:1.5rem;color:var(--primary);margin-bottom:6px;display:block}
+.mode-card p{font-size:.8rem;font-weight:700;color:var(--text2)}
+.mode-card small{font-size:.72rem;color:var(--text3)}
+.mode-card.sel p{color:var(--primary)}
+</style>
+</head>
+<body>
+
+<div class="scroll-prog" id="scrollProg"></div>
+<div class="toast" id="toast"><i class="fa-solid fa-check-circle" style="color:var(--green)"></i><span id="toastMsg">Copiado!</span></div>
+
+<!-- HEADER -->
+<header class="header">
+  <button class="dark-btn" id="darkBtn" title="Alternar modo escuro"><i class="fa-solid fa-moon" id="darkIcon"></i></button>
+  <div class="header-inner">
+    <div class="header-badge"><i class="fa-solid fa-car"></i> DETRAN · Prova Teórica</div>
+    <h1>Guia Completo <span>CNH</span></h1>
+    <p>Resumo inteligente da apostila oficial + banco de questões para você arrasar na prova amanhã 🚀</p>
+    <div class="header-stats">
+      <div class="stat-chip"><i class="fa-solid fa-book-open"></i> 6 módulos</div>
+      <div class="stat-chip"><i class="fa-solid fa-circle-question"></i> 30 questões</div>
+      <div class="stat-chip"><i class="fa-solid fa-graduation-cap"></i> Base: apostila oficial</div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-wrap">
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-tab="legislacao"><i class="fa-solid fa-scale-balanced"></i>Legislação</button>
+    <button class="nav-tab" data-tab="sinalizacao"><i class="fa-solid fa-traffic-light"></i>Sinalização</button>
+    <button class="nav-tab" data-tab="direcao"><i class="fa-solid fa-shield-halved"></i>Direção Defensiva</button>
+    <button class="nav-tab" data-tab="seguranca"><i class="fa-solid fa-seat-belt" style="font-style:normal"><i class="fa-solid fa-person-seat-reclined"></i></i>Segurança</button>
+    <button class="nav-tab" data-tab="meioambiente"><i class="fa-solid fa-leaf"></i>Meio Ambiente</button>
+    <button class="nav-tab" data-tab="primeiros"><i class="fa-solid fa-kit-medical"></i>Primeiros Socorros</button>
+    <button class="nav-tab active-sim" data-tab="simulado"><i class="fa-solid fa-trophy"></i>Simulado</button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ============================== LEGISLAÇÃO ============================== -->
+<div class="section-panel active" id="tab-legislacao">
+  <h2 class="section-title"><i class="fa-solid fa-scale-balanced" style="color:var(--primary)"></i>Legislação de Trânsito</h2>
+  <p class="section-subtitle">CTB, penalidades, pontuação e habilitação — os tópicos mais cobrados</p>
+
+  <div class="topic-grid">
+    <div class="topic-card">
+      <div class="card-tag blue"><i class="fa-solid fa-layer-group"></i>Hierarquia da Sinalização</div>
+      <h3>Quem manda no trânsito?</h3>
+      <ul>
+        <li>1º Agente de trânsito <strong>(sempre prevalece)</strong></li>
+        <li>2º Sinalização semafórica</li>
+        <li>3º Demais sinalizações (placas, faixas)</li>
+      </ul>
+      <div class="alert blue" style="margin-top:10px;font-size:.8rem;padding:9px 12px"><i class="fa-solid fa-lightbulb"></i>Sinal verde mas agente manda parar? Obedece o agente!</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="card-tag orange"><i class="fa-solid fa-triangle-exclamation"></i>Pontuação nas Infrações</div>
+      <h3>Pontos na CNH por infração</h3>
+      <div class="table-wrap" style="margin:8px 0">
+        <table>
+          <thead><tr><th>Gravidade</th><th>Pontos</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-green">Leve</span></td><td>3 pts</td></tr>
+            <tr><td><span class="badge badge-yellow">Média</span></td><td>4 pts</td></tr>
+            <tr><td><span class="badge badge-orange">Grave</span></td><td>5 pts</td></tr>
+            <tr><td><span class="badge badge-red">Gravíssima</span></td><td>7 pts</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="card-tag red"><i class="fa-solid fa-ban"></i>Suspensão da CNH</div>
+      <h3>Quando a CNH é suspensa?</h3>
+      <ul>
+        <li>≥ 20 pts em 12 meses <em>com 2+ infrações gravíssimas</em></li>
+        <li>≥ 30 pts <em>com 1 infração gravíssima</em></li>
+        <li>≥ 40 pts <em>sem infração gravíssima</em></li>
+        <li>Dirigir bêbado (mesmo sem atingir pontos)</li>
+        <li>Racha/corrida não autorizada</li>
+        <li>Excesso > 50% da velocidade máxima</li>
+      </ul>
+    </div>
+
+    <div class="topic-card">
+      <div class="card-tag red"><i class="fa-solid fa-xmark-circle"></i>Cassação da CNH</div>
+      <h3>Cassação: penalidade máxima</h3>
+      <ul>
+        <li>Dirigir com CNH suspensa</li>
+        <li>Reincidência em 12 meses: álcool, racha ou manobras perigosas</li>
+        <li>Condenação judicial por crime de trânsito</li>
+        <li>Após 2 anos pode pedir reabilitação (todos os exames de novo)</li>
+      </ul>
+    </div>
+
+    <div class="topic-card">
+      <div class="card-tag green"><i class="fa-solid fa-id-card"></i>CNH e Habilitação</div>
+      <h3>Categorias da CNH</h3>
+      <ul>
+        <li><strong>A</strong> — Moto/motoneta</li>
+        <li><strong>B</strong> — Carro até 3.500 kg</li>
+        <li><strong>AB</strong> — Moto + carro</li>
+        <li><strong>C</strong> — Caminhão > 3.500 kg</li>
+        <li><strong>D</strong> — Transporte de passageiros</li>
+        <li><strong>E</strong> — Veículo com reboque/semirreboque</li>
+      </ul>
+      <div class="pill-row"><span class="pill highlight">PPD = 1 ano</span><span class="pill">Mínimo 18 anos</span></div>
+    </div>
+
+    <div class="topic-card">
+      <div class="card-tag yellow"><i class="fa-solid fa-gavel"></i>Advertência por Escrito</div>
+      <h3>Quando substitui a multa?</h3>
+      <p>Infrações <strong>leve ou média</strong>, desde que o condutor não tenha cometido <strong>nenhuma outra infração</strong> nos últimos <strong>12 meses</strong>.</p>
+      <div class="alert" style="margin-top:10px;font-size:.8rem;padding:9px 12px"><i class="fa-solid fa-triangle-exclamation"></i>Infrações graves e gravíssimas <strong>nunca</strong> geram advertência.</div>
+    </div>
+  </div>
+
+  <h2 class="section-title" style="margin-top:20px"><i class="fa-solid fa-gauge-high" style="color:var(--primary)"></i>Limites de Velocidade</h2>
+
+  <div class="speed-card">
+    <div class="speed-card-head"><i class="fa-solid fa-road"></i>Velocidades máximas por tipo de via (CTB Art. 61)</div>
+    <div class="table-wrap" style="border:none;margin:0;border-radius:0">
+      <table>
+        <thead><tr><th>Via</th><th>Velocidade Máxima</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Rodovias</strong> (pista dupla)</td><td><span class="badge badge-red">110 km/h</span></td></tr>
+          <tr><td><strong>Rodovias</strong> (pista simples)</td><td><span class="badge badge-orange">100 km/h</span></td></tr>
+          <tr><td><strong>Via de trânsito rápido</strong></td><td><span class="badge badge-orange">100 km/h</span></td></tr>
+          <tr><td><strong>Via arterial</strong></td><td><span class="badge badge-yellow">80 km/h</span></td></tr>
+          <tr><td><strong>Via coletora</strong></td><td><span class="badge badge-green">60 km/h</span></td></tr>
+          <tr><td><strong>Via local</strong></td><td><span class="badge badge-green">40 km/h</span></td></tr>
+          <tr><td><strong>Estrada não pavimentada</strong></td><td><span class="badge badge-blue">60 km/h</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="alert red"><i class="fa-solid fa-fire"></i><div><strong>Infrações gravíssimas de velocidade:</strong> ultrapassar o limite em mais de 50% gera multa gravíssima (7 pts) + suspensão da CNH.</div></div>
+
+  <h2 class="section-title" style="margin-top:20px"><i class="fa-solid fa-car-burst" style="color:var(--primary)"></i>Infrações mais cobradas</h2>
+
+  <div class="collapsible">
+    <button class="coll-trigger" onclick="toggleColl(this)"><span>📱 Usar celular ao volante</span><i class="fa-solid fa-chevron-down"></i></button>
+    <div class="coll-body">Infração <strong>gravíssima</strong> (7 pts) + multa. Inclui segurar ou manipular o aparelho. Usar viva-voz sem tocar é permitido.</div>
+  </div>
+  <div class="collapsible">
+    <button class="coll-trigger" onclick="toggleColl(this)"><span>🍺 Dirigir embriagado (Lei Seca)</span><i class="fa-solid fa-chevron-down"></i></button>
+    <div class="coll-body">Infração <strong>gravíssima</strong> (7 pts) + suspensão da CNH. Limite: 0,05 mg/L no ar expirado ou 0,1 g/L no sangue. <strong>Recusar o teste</strong> = mesma punição. Crime de trânsito com pena de 6 meses a 3 anos.</div>
+  </div>
+  <div class="collapsible">
+    <button class="coll-trigger" onclick="toggleColl(this)"><span>🚗 Ultrapassagem proibida</span><i class="fa-solid fa-chevron-down"></i></button>
+    <div class="coll-body">Proibida: em faixas de pedestre, curvas, aclives sem visibilidade, cruzamentos, pontes, túneis e viadutos. Ultrapasse sempre pela esquerda. Ultrapassar pela direita = gravíssima.</div>
+  </div>
+  <div class="collapsible">
+    <button class="coll-trigger" onclick="toggleColl(this)"><span>🅿️ Estacionar em vagas de PCD/Idoso sem credencial</span><i class="fa-solid fa-chevron-down"></i></button>
+    <div class="coll-body">Infração <strong>gravíssima</strong> (7 pts) + remoção do veículo. Exige credencial que comprove a condição.</div>
+  </div>
+  <div class="collapsible">
+    <button class="coll-trigger" onclick="toggleColl(this)"><span>🚦 Avançar sinal vermelho</span><i class="fa-solid fa-chevron-down"></i></button>
+    <div class="coll-body">Infração <strong>gravíssima</strong> (7 pts) + multa. Sinal apagado ou piscando amarelo = regra da preferência pela direita.</div>
+  </div>
+  <div class="collapsible">
+    <button class="coll-trigger" onclick="toggleColl(this)"><span>🚸 Não ceder passagem a pedestre na faixa</span><i class="fa-solid fa-chevron-down"></i></button>
+    <div class="coll-body">Infração <strong>gravíssima</strong> (7 pts). Pedestre iniciando ou já atravessando na faixa tem prioridade absoluta.</div>
+  </div>
+  <div class="collapsible">
+    <button class="coll-trigger" onclick="toggleColl(this)"><span>🏎️ Racha / competição não autorizada</span><i class="fa-solid fa-chevron-down"></i></button>
+    <div class="coll-body">Infração <strong>gravíssima</strong> (7 pts) + suspensão da CNH. Crime de trânsito com pena de 6 meses a 3 anos. Reincidência = cassação da CNH.</div>
+  </div>
+
+  <h2 class="section-title" style="margin-top:20px"><i class="fa-solid fa-car-side" style="color:var(--primary)"></i>Documentação do Veículo</h2>
+  <div class="topic-grid">
+    <div class="topic-card">
+      <div class="card-tag blue"><i class="fa-solid fa-file-alt"></i>Documentos obrigatórios</div>
+      <h3>O que levar sempre</h3>
+      <ul>
+        <li>CNH ou PPD válida para a categoria</li>
+        <li>CRLV (Certificado de Registro e Licenciamento)</li>
+        <li>Licenciamento anual em dia</li>
+      </ul>
+      <div class="alert" style="margin-top:10px;font-size:.8rem;padding:9px 12px"><i class="fa-solid fa-triangle-exclamation"></i>CNH vencida há mais de 30 dias = infração gravíssima.</div>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag green"><i class="fa-solid fa-car"></i>Placa de identificação</div>
+      <h3>Regras das placas</h3>
+      <ul>
+        <li>Dianteira e traseira para automóveis</li>
+        <li><strong>Motos/motonetas</strong>: só placa traseira</li>
+        <li>Placa Mercosul: letras e números</li>
+        <li>Proibido cobrir ou alterar a placa</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== SINALIZAÇÃO ============================== -->
+<div class="section-panel" id="tab-sinalizacao">
+  <h2 class="section-title"><i class="fa-solid fa-traffic-light" style="color:var(--primary)"></i>Sinalização Viária</h2>
+  <p class="section-subtitle">Placas, semáforos, marcas no pavimento e suas regras</p>
+
+  <div class="topic-grid">
+    <div class="topic-card">
+      <div class="card-tag red"><i class="fa-solid fa-circle-exclamation"></i>Placas de Regulamentação</div>
+      <h3>Forma circular com borda vermelha</h3>
+      <ul>
+        <li>Impõem regras obrigatórias</li>
+        <li>Desrespeitá-las = infração</li>
+        <li>Exemplos: PARE, Proibido Estacionar, Limite de Velocidade</li>
+      </ul>
+      <div class="pill-row"><span class="pill">Circular</span><span class="pill highlight">Borda vermelha</span><span class="pill">Fundo branco</span></div>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag yellow"><i class="fa-solid fa-triangle-exclamation"></i>Placas de Advertência</div>
+      <h3>Losango amarelo</h3>
+      <ul>
+        <li>Alertam sobre perigos à frente</li>
+        <li>Não são ordens, são avisos</li>
+        <li>Exemplos: Curva, Cruzamento, Área Escolar, Animais</li>
+      </ul>
+      <div class="pill-row"><span class="pill highlight">Losango</span><span class="pill">Amarelo</span><span class="pill">Símbolo preto</span></div>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag blue"><i class="fa-solid fa-signs-post"></i>Placas de Indicação</div>
+      <h3>Cores e formas variadas</h3>
+      <ul>
+        <li><strong>Verde</strong> — Direções e distâncias em rodovias</li>
+        <li><strong>Azul</strong> — Serviços (postos, hospitais)</li>
+        <li><strong>Marrom</strong> — Atrativos turísticos</li>
+        <li><strong>Branco</strong> — Educativas</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag orange"><i class="fa-solid fa-hard-hat"></i>Sinalização Temporária</div>
+      <h3>Obras e eventos</h3>
+      <ul>
+        <li>Cor <strong>laranja</strong> — identifica mudanças temporárias</li>
+        <li>Prevalece sobre a sinalização permanente</li>
+        <li>Seguir orientação de agentes ou trabalhadores da obra</li>
+        <li>Não forçar passagem em áreas interditadas</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title"><i class="fa-solid fa-road" style="color:var(--primary)"></i>Sinalização Horizontal</h2>
+  <div class="quick-ref">
+    <div class="qr-card">
+      <h4><i class="fa-solid fa-lines-leaning" style="color:var(--primary)"></i>Linhas Longitudinais</h4>
+      <div class="qr-item"><span>Linha branca contínua</span><span>Proibido ultrapassar</span></div>
+      <div class="qr-item"><span>Linha branca tracejada</span><span>Pode ultrapassar</span></div>
+      <div class="qr-item"><span>Linha dupla contínua</span><span>Proibido nos dois sentidos</span></div>
+      <div class="qr-item"><span>Linha amarela contínua</span><span>Divide sentidos opostos</span></div>
+    </div>
+    <div class="qr-card">
+      <h4><i class="fa-solid fa-arrows-left-right" style="color:var(--primary)"></i>Marcas Especiais</h4>
+      <div class="qr-item"><span>Faixa de pedestre</span><span>Prioridade pedestre</span></div>
+      <div class="qr-item"><span>Linha "PARE"</span><span>Parada completa</span></div>
+      <div class="qr-item"><span>Vaga azul</span><span>PCD / Idoso</span></div>
+      <div class="qr-item"><span>Faixa laranja</span><span>Temporária / Obras</span></div>
+    </div>
+  </div>
+
+  <h2 class="section-title"><i class="fa-solid fa-traffic-light" style="color:var(--primary)"></i>Semáforos</h2>
+  <div class="topic-grid">
+    <div class="topic-card">
+      <div class="card-tag green"><i class="fa-solid fa-circle" style="color:var(--green)"></i>Verde</div>
+      <h3>Seguir com atenção</h3>
+      <p>Permissão para avançar. Mas ainda é obrigatório ceder passagem a pedestres que estejam na faixa.</p>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag yellow"><i class="fa-solid fa-circle" style="color:var(--yellow)"></i>Amarelo</div>
+      <h3>Reduzir velocidade e preparar para parar</h3>
+      <p>Não é sinal para acelerar! Indica que o vermelho vem aí.</p>
+      <div class="alert" style="margin-top:8px;font-size:.8rem;padding:8px 12px"><i class="fa-solid fa-triangle-exclamation"></i>Amarelo piscante = atenção redobrada, reduzir e prosseguir com cuidado.</div>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag red"><i class="fa-solid fa-circle" style="color:var(--red)"></i>Vermelho</div>
+      <h3>Parar completamente</h3>
+      <p>Antes da faixa de pedestres. Avançar o vermelho = gravíssima (7 pts).</p>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag orange"><i class="fa-solid fa-power-off"></i>Semáforo Apagado</div>
+      <h3>Tratar como cruzamento sem sinalização</h3>
+      <p>Reduzir velocidade e usar a <strong>regra da direita</strong> (preferência do veículo que vem pela direita).</p>
+    </div>
+  </div>
+
+  <h2 class="section-title"><i class="fa-solid fa-rotate" style="color:var(--primary)"></i>Preferência de Passagem</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Situação</th><th>Quem tem preferência</th></tr></thead>
+      <tbody>
+        <tr><td>Cruzamento sem sinalização</td><td>Veículo que vem pela <strong>direita</strong></td></tr>
+        <tr><td>Cruzamento de rodovia com via local</td><td>Quem trafega pela <strong>rodovia</strong></td></tr>
+        <tr><td>Rotatória</td><td>Quem já está <strong>circulando dentro</strong></td></tr>
+        <tr><td>Sobre trilhos</td><td>Trem, metrô, bonde — <strong>sempre prioritários</strong></td></tr>
+        <tr><td>Faixa de pedestres</td><td>Pedestre que está ou vai atravessar</td></tr>
+        <tr><td>Ônibus saindo do ponto</td><td>Ônibus (faixa adjacente deve ceder)</td></tr>
+        <tr><td>Emergência (sirene + giroflex)</td><td>Ambulância, polícia, bombeiro</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert blue" style="margin-top:16px"><i class="fa-solid fa-lightbulb"></i><div><strong>Dica de ouro:</strong> Sinalização específica prevalece sobre a geral. Se a placa diz 30 km/h numa via de 40 km/h, vale 30!</div></div>
+</div>
+
+<!-- ============================== DIREÇÃO DEFENSIVA ============================== -->
+<div class="section-panel" id="tab-direcao">
+  <h2 class="section-title"><i class="fa-solid fa-shield-halved" style="color:var(--primary)"></i>Direção Defensiva e Preventiva</h2>
+  <p class="section-subtitle">Comportamento seguro, distâncias e situações especiais</p>
+
+  <div class="topic-grid">
+    <div class="topic-card">
+      <div class="card-tag blue"><i class="fa-solid fa-eye"></i>Direção Defensiva</div>
+      <h3>5 princípios fundamentais</h3>
+      <ul>
+        <li><strong>Conhecimento</strong> — saber como o veículo e a via funcionam</li>
+        <li><strong>Atenção</strong> — foco total na via, sem distrações</li>
+        <li><strong>Previsão</strong> — antecipar erros alheios</li>
+        <li><strong>Decisão</strong> — escolher bem e rápido</li>
+        <li><strong>Habilidade</strong> — executar com segurança</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag green"><i class="fa-solid fa-arrows-left-right-to-line"></i>Distâncias de Segurança</div>
+      <h3>Reação + Frenagem</h3>
+      <p style="margin-bottom:8px">Distância de <strong>reação</strong>: ~1 segundo para perceber o perigo e acionar o freio.</p>
+      <p>Distância de <strong>frenagem</strong>: depende da velocidade, pneus, freios e tipo da via.</p>
+      <div class="alert green" style="margin-top:10px;font-size:.8rem;padding:8px 12px"><i class="fa-solid fa-droplet"></i>Pista molhada: dobra a distância de frenagem!</div>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag orange"><i class="fa-solid fa-car-tunnel"></i>Visão de Túnel</div>
+      <h3>Como a velocidade engana</h3>
+      <ul>
+        <li>A 35 km/h o campo visual é ~100°</li>
+        <li>A 130 km/h cai para ~30°</li>
+        <li>Alta velocidade = enxerga menos lateral</li>
+        <li>Prevenção: reduzir velocidade e varredura visual ativa</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag purple"><i class="fa-solid fa-motorcycle"></i>Técnicas para Motos</div>
+      <h3>Postura preventiva</h3>
+      <ul>
+        <li>Evitar pontos cegos de carros e caminhões</li>
+        <li>"Corredor" só com veículos parados ou muito lentos</li>
+        <li>Ultrapassar pela esquerda, nunca pela direita</li>
+        <li>Sinalizar toda mudança de faixa</li>
+        <li>Manter distância lateral de outros veículos</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title"><i class="fa-solid fa-arrows-split-up-and-left" style="color:var(--primary)"></i>Manobras e Regras de Circulação</h2>
+  <div class="topic-grid">
+    <div class="topic-card">
+      <div class="card-tag blue"><i class="fa-solid fa-right-long"></i>Ultrapassagem</div>
+      <h3>Quando e como ultrapassar</h3>
+      <ul>
+        <li>Sempre pela <strong>esquerda</strong></li>
+        <li>Proibido: curvas, aclives sem visibilidade, cruzamentos, pontes, túneis, faixas de pedestre</li>
+        <li>Ao ultrapassar ciclistas: mínimo <strong>1,5 m</strong> de distância lateral</li>
+        <li>Retornar à faixa somente quando ver o veículo ultrapassado no retrovisor</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag green"><i class="fa-solid fa-rotate-left"></i>Retorno e Conversão</div>
+      <h3>Onde é proibido retornar</h3>
+      <ul>
+        <li>Curvas e aclives com visibilidade reduzida</li>
+        <li>Pontes, viadutos e túneis</li>
+        <li>Onde houver placa proibindo</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem">Sempre sinalizar com antecedência. Na conversão à esquerda, ceder passagem ao sentido contrário.</p>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag yellow"><i class="fa-solid fa-circle-arrow-right"></i>Rotatória</div>
+      <h3>Quem já está dentro tem preferência</h3>
+      <p>Ao entrar: reduzir, observar e dar passagem a quem circula dentro. Exceção: se houver placa "DÊ A PREFERÊNCIA" no interior, ela define.</p>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag orange"><i class="fa-solid fa-frog"></i>Pedestres e Vulneráveis</div>
+      <h3>Prioridade de quem?</h3>
+      <ul>
+        <li>Pedestres têm prioridade na faixa</li>
+        <li>Ciclistas: prioridade sobre motorizados, mas devem ceder a pedestres</li>
+        <li>Crianças menores de 10 anos: proibido em motos</li>
+        <li>Vagas PCD/Idoso: exige credencial</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title"><i class="fa-solid fa-moon" style="color:var(--primary)"></i>Condições Adversas</h2>
+  <div class="quick-ref">
+    <div class="qr-card">
+      <h4><i class="fa-solid fa-cloud-rain" style="color:var(--primary)"></i>Chuva</h4>
+      <div class="qr-item"><span>Usar limpador</span><span>Obrigatório</span></div>
+      <div class="qr-item"><span>Ligar farol baixo</span><span>Obrigatório</span></div>
+      <div class="qr-item"><span>Velocidade</span><span>Reduzir</span></div>
+      <div class="qr-item"><span>Visibilidade cai</span><span>Até 70%</span></div>
+    </div>
+    <div class="qr-card">
+      <h4><i class="fa-solid fa-sun" style="color:var(--primary)"></i>Sol e Neblina</h4>
+      <div class="qr-item"><span>Neblina densa</span><span>Farol de neblina</span></div>
+      <div class="qr-item"><span>Sol intenso</span><span>Para-sol + óculos</span></div>
+      <div class="qr-item"><span>Rodovias</span><span>Farol baixo de dia</span></div>
+      <div class="qr-item"><span>Emergência</span><span>Parar no acostamento</span></div>
+    </div>
+  </div>
+
+  <div class="alert"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Comunicação no trânsito:</strong> buzina só em toque breve para alertar perigo. Proibida entre 22h e 6h em áreas urbanas, hospitais, escolas e zonas de silêncio.</div></div>
+</div>
+
+<!-- ============================== SEGURANÇA ============================== -->
+<div class="section-panel" id="tab-seguranca">
+  <h2 class="section-title"><i class="fa-solid fa-person-seat-reclined" style="color:var(--primary)"></i>Equipamentos de Segurança</h2>
+  <p class="section-subtitle">Cinto, cadeirinhas, capacete e outros itens obrigatórios</p>
+
+  <div class="topic-grid">
+    <div class="topic-card">
+      <div class="card-tag blue"><i class="fa-solid fa-person-seat-reclined"></i>Cinto de Segurança</div>
+      <h3>O mais importante de todos</h3>
+      <ul>
+        <li>Obrigatório para <strong>todos</strong> os ocupantes (frente e traseiro)</li>
+        <li>Faixa diagonal: ombro ao quadril</li>
+        <li>Faixa abdominal: sobre os ossos do quadril</li>
+        <li>Nunca frouxo: "efeito submarino" pode matar</li>
+        <li>Embarazadas: cinto por baixo da barriga</li>
+      </ul>
+      <div class="alert blue" style="margin-top:10px;font-size:.8rem;padding:8px 12px"><i class="fa-solid fa-info-circle"></i>Sem cinto a 50 km/h = impacto equivalente a cair do 4º andar!</div>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag green"><i class="fa-solid fa-child"></i>Dispositivos de Retenção Infantil</div>
+      <h3>Cadeirinha obrigatória até 10 anos / 1,45 m</h3>
+      <ul>
+        <li><strong>Bebê conforto</strong>: até 1 ano ou 13 kg (de costas para o movimento)</li>
+        <li><strong>Cadeirinha</strong>: 1 a 4 anos ou 9-18 kg (virada para frente)</li>
+        <li><strong>Assento de elevação</strong>: 4 a 7,5 anos, até 1,45 m ou 15-36 kg</li>
+        <li><strong>Cinto direto</strong>: +7,5 anos E mais de 1,45 m</li>
+      </ul>
+      <div class="alert" style="margin-top:10px;font-size:.8rem;padding:8px 12px"><i class="fa-solid fa-triangle-exclamation"></i>Airbag frontal + bebê conforto virado de costas = PROIBIDO</div>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag orange"><i class="fa-solid fa-helmet-safety"></i>Capacete</div>
+      <h3>Obrigatório para motos</h3>
+      <ul>
+        <li>Deve ter <strong>selo INMETRO</strong></li>
+        <li>Modelos proibidos: "coquinho", capacete de bike/skate</li>
+        <li>Usar com fecho ajustado e viseira abaixada</li>
+        <li>Trocar a cada 3-5 anos ou após impacto</li>
+        <li>Sem capacete = <strong>gravíssima</strong> + suspensão da CNH</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag purple"><i class="fa-solid fa-car-side"></i>Airbag e Apoio de Cabeça</div>
+      <h3>Segurança passiva</h3>
+      <ul>
+        <li><strong>Airbag</strong>: só funciona bem junto com o cinto. Reduz risco fatal em até 20%</li>
+        <li><strong>Apoio de cabeça</strong>: previne "efeito chicote" em colisões traseiras</li>
+        <li>Ajustar ao nível do topo da cabeça e próximo à nuca</li>
+        <li>Nunca posicionar abaixo da cabeça</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag red"><i class="fa-solid fa-shoe-prints"></i>Calçados ao Dirigir</div>
+      <h3>Art. 252 do CTB</h3>
+      <ul>
+        <li>Proibido calçado que não se firme nos pés</li>
+        <li>Proibido: chinela, sandália sem fixação, salto alto</li>
+        <li>Recomendado: tênis ou sapato fechado com sola firme</li>
+        <li>Descalço é permitido para carros (não para motos)</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag yellow"><i class="fa-solid fa-wrench"></i>Manutenção Preventiva</div>
+      <h3>Antes de sair</h3>
+      <ul>
+        <li><strong>Pneus</strong>: calibragem e desgaste</li>
+        <li><strong>Freios</strong>: funcionamento em dia</li>
+        <li><strong>Faróis</strong>: todos funcionando</li>
+        <li><strong>Óleo do motor</strong>: nível adequado</li>
+        <li>Retrovisores: bem ajustados</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title"><i class="fa-solid fa-table-list" style="color:var(--primary)"></i>Segurança Ativa vs Passiva</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tipo</th><th>Quando age</th><th>Exemplos</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-blue">Ativa</span></td><td>Antes do sinistro — previne</td><td>Freios, ABS, pneus, faróis</td></tr>
+        <tr><td><span class="badge badge-green">Passiva</span></td><td>Durante/após o sinistro — protege</td><td>Cinto, airbag, apoio de cabeça, cadeirinha</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============================== MEIO AMBIENTE ============================== -->
+<div class="section-panel" id="tab-meioambiente">
+  <h2 class="section-title"><i class="fa-solid fa-leaf" style="color:var(--primary)"></i>Meio Ambiente e Trânsito</h2>
+  <p class="section-subtitle">Poluição, condução eficiente e responsabilidade ambiental</p>
+
+  <div class="topic-grid">
+    <div class="topic-card">
+      <div class="card-tag green"><i class="fa-solid fa-smog"></i>Poluentes emitidos</div>
+      <h3>O que sai do escapamento</h3>
+      <ul>
+        <li><strong>CO₂</strong> — principal causador do efeito estufa</li>
+        <li><strong>Monóxido de Carbono (CO)</strong> — prejudica o coração, primeiros sinais: vômito e dor de cabeça</li>
+        <li><strong>Hidrocarbonetos</strong> — tóxicos, alguns cancerígenos</li>
+        <li><strong>Óxidos de Nitrogênio</strong> — irritam mucosas, causam chuva ácida</li>
+        <li><strong>Dióxido de Enxofre</strong> — irritação e alergias</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag yellow"><i class="fa-solid fa-smoke"></i>Cor da fumaça do escapamento</div>
+      <h3>O que cada cor significa?</h3>
+      <ul>
+        <li><strong>Preta</strong> — falha na combustão (filtro sujo, injetor com defeito)</li>
+        <li><strong>Azul</strong> — queimando óleo do motor (grave)</li>
+        <li><strong>Branca (motor quente)</strong> — vazamento de líquido de arrefecimento</li>
+        <li><em>Branca com motor frio = condensação normal</em></li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag blue"><i class="fa-solid fa-gas-pump"></i>Condução Eficiente</div>
+      <h3>Como reduzir poluição</h3>
+      <ul>
+        <li>Acelerar suavemente (sem "arrancadas")</li>
+        <li>Não frear desnecessariamente</li>
+        <li>Desligar motor em paradas longas</li>
+        <li>Manutenção em dia (filtros, pneus calibrados)</li>
+        <li>Não sobrecarregar o veículo</li>
+        <li>Evitar engarrafamentos planejando rotas</li>
+      </ul>
+      <div class="alert green" style="margin-top:10px;font-size:.8rem;padding:8px 12px"><i class="fa-solid fa-leaf"></i>Direção agressiva pode aumentar o consumo em até 40%!</div>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag orange"><i class="fa-solid fa-volume-high"></i>Poluição Sonora</div>
+      <h3>Ruído como infração</h3>
+      <ul>
+        <li>Medida em decibéis (dB)</li>
+        <li>Prejudica sono, audição e sistema imunológico</li>
+        <li>Proibido usar som alto: multa média</li>
+        <li>Escapamento livre/defeituoso: multa grave</li>
+        <li>Alarme perturbando sossego: multa média</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag purple"><i class="fa-solid fa-trash-can-arrow-up"></i>Descarte de Resíduos</div>
+      <h3>O que NÃO pode jogar no lixo comum</h3>
+      <ul>
+        <li>Óleo lubrificante usado</li>
+        <li>Fluido de freio e líquido de arrefecimento</li>
+        <li>Pneus velhos (acumulam água, demora anos para decompor)</li>
+        <li>Baterias (altamente tóxicas)</li>
+        <li>Filtros e lâmpadas queimadas</li>
+      </ul>
+      <div class="alert red" style="margin-top:10px;font-size:.8rem;padding:8px 12px"><i class="fa-solid fa-ban"></i>Jogar lixo pela janela = infração média + crime ambiental.</div>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag blue"><i class="fa-solid fa-bolt"></i>Veículos Elétricos e GNV</div>
+      <h3>Cuidados especiais</h3>
+      <ul>
+        <li>Elétricos: silenciosos — redobrar atenção com pedestres</li>
+        <li>Bateria de lítio: risco de incêndio em danos graves</li>
+        <li>Cabos laranja = alta tensão, não tocar</li>
+        <li>GNV: instalação só em oficinas credenciadas INMETRO</li>
+        <li>GNV: verificar prazo de validade do cilindro</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title"><i class="fa-solid fa-gavel" style="color:var(--primary)"></i>Infrações Ambientais no CTB</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Infração</th><th>Penalidade</th></tr></thead>
+      <tbody>
+        <tr><td>Descarga livre ou silenciador defeituoso</td><td><span class="badge badge-orange">Grave</span></td></tr>
+        <tr><td>Emissão de poluentes acima do permitido</td><td><span class="badge badge-orange">Grave</span></td></tr>
+        <tr><td>Jogar lixo ou objetos da janela</td><td><span class="badge badge-yellow">Média</span></td></tr>
+        <tr><td>Som em volume não autorizado</td><td><span class="badge badge-yellow">Média</span></td></tr>
+        <tr><td>Uso indevido da buzina</td><td><span class="badge badge-green">Leve</span></td></tr>
+        <tr><td>Alarme perturbando sossego</td><td><span class="badge badge-yellow">Média</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============================== PRIMEIROS SOCORROS ============================== -->
+<div class="section-panel" id="tab-primeiros">
+  <h2 class="section-title"><i class="fa-solid fa-kit-medical" style="color:var(--primary)"></i>Primeiros Socorros no Trânsito</h2>
+  <p class="section-subtitle">O que fazer em sinistros — o que a lei exige e como agir corretamente</p>
+
+  <div class="emerg-grid">
+    <div class="emerg-card"><span class="emerg-icon">🚑</span><div class="emerg-num">192</div><div class="emerg-label">SAMU</div></div>
+    <div class="emerg-card"><span class="emerg-icon">🔥</span><div class="emerg-num">193</div><div class="emerg-label">Bombeiros</div></div>
+    <div class="emerg-card"><span class="emerg-icon">👮</span><div class="emerg-num">190</div><div class="emerg-label">Polícia Militar</div></div>
+    <div class="emerg-card"><span class="emerg-icon">🛣️</span><div class="emerg-num">191</div><div class="emerg-label">PRF (Rodovias)</div></div>
+  </div>
+
+  <div class="alert red"><i class="fa-solid fa-gavel"></i><div><strong>Art. 176 CTB:</strong> Não prestar socorro à vítima = infração GRAVÍSSIMA (7 pts) + multa 5x + suspensão da CNH + crime de trânsito (6 meses a 1 ano de detenção).</div></div>
+
+  <div class="topic-grid">
+    <div class="topic-card">
+      <div class="card-tag orange"><i class="fa-solid fa-triangle-exclamation"></i>Passo 1: Avalie a cena</div>
+      <h3>Segurança primeiro!</h3>
+      <ul>
+        <li>Só se aproxime se a cena for segura</li>
+        <li>Verificar: risco de incêndio, cabos elétricos, explosão</li>
+        <li>Parar o veículo APÓS o local do sinistro, no acostamento</li>
+        <li>Ligar o pisca-alerta imediatamente</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag red"><i class="fa-solid fa-triangle"></i>Passo 2: Sinalizar</div>
+      <h3>Triângulo de sinalização</h3>
+      <ul>
+        <li>Mínimo legal: <strong>30 metros</strong> atrás do veículo (CONTRAN 36/98)</li>
+        <li>Em curvas: colocar antes da curva</li>
+        <li>Chuva/neblina/noite: dobrar a distância</li>
+        <li>Não correr para o meio da pista!</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag blue"><i class="fa-solid fa-phone"></i>Passo 3: Acionar socorro</div>
+      <h3>Ligar para emergência</h3>
+      <ul>
+        <li>SAMU 192 (na maioria das cidades)</li>
+        <li>Bombeiros 193 (onde não há SAMU)</li>
+        <li>190 e 191 também acionam o socorro</li>
+        <li>Informar o que observou dos sinais vitais</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="card-tag green"><i class="fa-solid fa-heart-pulse"></i>Passo 4: Cuidados com a vítima</div>
+      <h3>O que fazer e o que NÃO fazer</h3>
+      <ul>
+        <li>NÃO mover a vítima (exceto risco iminente de vida)</li>
+        <li>NÃO oferecer água, comida ou remédios</li>
+        <li>NÃO remover o capacete do motociclista inconsciente</li>
+        <li>Cobrir para aquecer (previne choque)</li>
+        <li>Conversar com a vítima consciente (apoio emocional)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title"><i class="fa-solid fa-stethoscope" style="color:var(--primary)"></i>Sinais Vitais Básicos</h2>
+  <div class="quick-ref">
+    <div class="qr-card">
+      <h4><i class="fa-solid fa-brain" style="color:var(--primary)"></i>Consciência</h4>
+      <div class="qr-item"><span>Tente contato verbal</span><span>Chame pelo nome</span></div>
+      <div class="qr-item"><span>Resposta incoerente</span><span>Suspeitar de trauma</span></div>
+      <div class="qr-item"><span>Sem resposta</span><span>Relatar ao socorro</span></div>
+    </div>
+    <div class="qr-card">
+      <h4><i class="fa-solid fa-lungs" style="color:var(--primary)"></i>Respiração e Pulso</h4>
+      <div class="qr-item"><span>Verificar respiração</span><span>Tórax se move?</span></div>
+      <div class="qr-item"><span>Pulso radial</span><span>Parte interna do punho</span></div>
+      <div class="qr-item"><span>Pulso carotídeo</span><span>Mais confiável (pescoço)</span></div>
+      <div class="qr-item"><span>Pele azulada ou fria</span><span>Falta de oxigenação</span></div>
+    </div>
+  </div>
+
+  <h2 class="section-title"><i class="fa-solid fa-bandage" style="color:var(--primary)"></i>Como tratar ferimentos comuns</h2>
+  <div class="collapsible">
+    <button class="coll-trigger" onclick="toggleColl(this)"><span>🦴 Fraturas (ossos quebrados)</span><i class="fa-solid fa-chevron-down"></i></button>
+    <div class="coll-body"><strong>Regra de ouro:</strong> não mover o membro com suspeita de fratura.<br>Se fratura exposta (sangramento): cobrir com pano limpo ou gaze. NÃO tentar colocar o osso no lugar.<br>Manter a vítima agasalhada e deitada. Não dar nada para comer ou beber.</div>
+  </div>
+  <div class="collapsible">
+    <button class="coll-trigger" onclick="toggleColl(this)"><span>🩸 Hemorragias (sangramentos)</span><i class="fa-solid fa-chevron-down"></i></button>
+    <div class="coll-body"><strong>Pressão direta:</strong> usar gaze ou pano limpo e pressionar firmemente sobre o local.<br>Se o pano encharcar: NÃO trocar, colocar mais panos por cima.<br>Se for em braço ou perna: elevar acima do coração (se não houver suspeita de fratura).</div>
+  </div>
+  <div class="collapsible">
+    <button class="coll-trigger" onclick="toggleColl(this)"><span>🔥 Queimaduras</span><i class="fa-solid fa-chevron-down"></i></button>
+    <div class="coll-body"><strong>Resfriar com água corrente</strong> em temperatura ambiente ou fria. NUNCA usar gelo.<br>Remover anéis, pulseiras, relógios antes do inchaço.<br>NÃO furar bolhas, NÃO usar manteiga, pasta de dente ou outros produtos caseiros.<br>Cobrir com pano limpo ou gaze estéril.</div>
+  </div>
+  <div class="collapsible">
+    <button class="coll-trigger" onclick="toggleColl(this)"><span>⚡ Cabo elétrico sobre o veículo</span><i class="fa-solid fa-chevron-down"></i></button>
+    <div class="coll-body">A carroceria metálica do carro isola você. <strong>FIQUE DENTRO do veículo.</strong><br>Não toque em partes metálicas nem tente abrir a porta.<br>Se houver incêndio e for inevitável sair: pular sem tocar o chão e o carro ao mesmo tempo.<br>Aguardar o socorro especializado desligar a energia.</div>
+  </div>
+
+  <h2 class="section-title"><i class="fa-solid fa-car-crash" style="color:var(--primary)"></i>Sinistros sem Vítimas</h2>
+  <div class="topic-card" style="border-left:4px solid var(--primary);max-width:100%">
+    <h3>O que a lei exige</h3>
+    <p style="font-size:.88rem;line-height:1.7">Quando o sinistro não tem vítimas, o condutor deve adotar providências para <strong>remover o veículo do local</strong> quando necessário para garantir a segurança e fluidez do trânsito. Não fazer isso = infração média (Art. 178 do CTB).</p>
+  </div>
+
+  <div class="alert" style="margin-top:14px"><i class="fa-solid fa-camera-slash"></i><div><strong>NUNCA fotografe ou filme vítimas de sinistros</strong> para redes sociais. É crime contra a honra e imagem da vítima previsto na Constituição Federal e no Código Penal.</div></div>
+</div>
+
+<!-- ============================== SIMULADO ============================== -->
+<div class="section-panel" id="tab-simulado">
+  <div class="sim-header">
+    <h2><i class="fa-solid fa-trophy"></i> Simulado DETRAN</h2>
+    <p>Questões baseadas no Banco Nacional de Questões oficial · Feedback imediato com explicação</p>
+    <div class="sim-mode-btns">
+      <button class="sim-mode-btn" id="btnMode5" onclick="selectMode(5)"><i class="fa-solid fa-bolt"></i> Mini (5 questões)</button>
+      <button class="sim-mode-btn" id="btnMode10" onclick="selectMode(10)"><i class="fa-solid fa-list-check"></i> Médio (10 questões)</button>
+      <button class="sim-mode-btn" id="btnMode30" onclick="selectMode(30)"><i class="fa-solid fa-graduation-cap"></i> Completo (30 questões)</button>
+    </div>
+    <button class="sim-mode-btn start-btn" style="margin-top:12px" onclick="startQuiz()"><i class="fa-solid fa-play"></i> Iniciar Simulado</button>
+  </div>
+
+  <!-- Quiz area -->
+  <div id="quizArea" style="display:none">
+    <div style="margin-bottom:14px">
+      <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="q-counter" id="qCounter">Questão 1 de 5</span>
+        <span class="q-counter" id="scoreCounter">✅ 0 | ❌ 0</span>
+      </div>
+    </div>
+    <div id="questionContainer"></div>
+    <div class="q-nav">
+      <button class="btn btn-secondary" id="btnShowAns" onclick="showAnswer()"><i class="fa-solid fa-lightbulb"></i> Mostrar Resposta</button>
+      <button class="btn btn-primary" id="btnNext" onclick="nextQuestion()" disabled><i class="fa-solid fa-arrow-right"></i> Próxima</button>
+    </div>
+  </div>
+
+  <!-- Result area -->
+  <div id="resultArea" style="display:none">
+    <div class="result-card">
+      <div id="resultEmoji" style="font-size:3rem;margin-bottom:8px">🏆</div>
+      <div class="result-score" id="resultPercent">0%</div>
+      <div class="result-label" id="resultLabel">Resultado</div>
+      <div class="result-detail">
+        <div class="r-stat green"><div class="rn" id="rCorrect">0</div><div class="rl">Acertos</div></div>
+        <div class="r-stat red"><div class="rn" id="rWrong">0</div><div class="rl">Erros</div></div>
+        <div class="r-stat"><div class="rn" id="rTotal">0</div><div class="rl">Total</div></div>
+      </div>
+      <div id="resultMsg" style="font-size:.92rem;color:var(--text2);margin-bottom:20px;line-height:1.5;max-width:400px;margin:12px auto 24px"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="restartQuiz()"><i class="fa-solid fa-rotate-right"></i> Tentar novamente</button>
+        <button class="btn btn-secondary" onclick="changeMode()"><i class="fa-solid fa-sliders"></i> Mudar modo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ==================== DARK MODE ====================
+const darkBtn = document.getElementById('darkBtn');
+const darkIcon = document.getElementById('darkIcon');
+
+function setTheme(dark) {
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
+  darkIcon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+  localStorage.setItem('cnh-theme', dark ? 'dark' : 'light');
+}
+
+darkBtn.onclick = () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  setTheme(!isDark);
+};
+
+// Init theme
+const saved = localStorage.getItem('cnh-theme');
+if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  setTheme(true);
+}
+
+// ==================== TABS ====================
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// ==================== COLLAPSIBLE ====================
+function toggleColl(btn) {
+  btn.classList.toggle('open');
+  const body = btn.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+// ==================== SCROLL PROGRESS ====================
+window.addEventListener('scroll', () => {
+  const prog = document.getElementById('scrollProg');
+  const h = document.documentElement;
+  const pct = (window.scrollY / (h.scrollHeight - h.clientHeight)) * 100;
+  prog.style.width = Math.min(pct, 100) + '%';
+});
+
+// ==================== TOAST ====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ==================== QUIZ ENGINE ====================
+const ALL_QUESTIONS = [
+  {
+    text: "Em um cruzamento, se o agente de trânsito ordenar ao condutor que avance, mas o semáforo estiver vermelho, qual ordem deve ser obedecida?",
+    opts: ["Seguir a ordem do agente, avançando com cuidado.", "Ficar parado por causa do vermelho.", "Buzinar e exigir o verde.", "Fazer retorno para evitar a ordem."],
+    correct: 0,
+    diff: "Difícil",
+    explanation: "Art. 89, inciso I do CTB: as ordens do agente de trânsito prevalecem sobre as normas de circulação, incluindo as indicações do semáforo. Hierarquia: Agente > Semáforo > Demais sinalizações."
+  },
+  {
+    text: "Em cruzamento sem sinalização, quem tem preferência de passagem?",
+    opts: ["O veículo que vem pela direita do condutor.", "Quem buzina mais.", "Quem chegar primeiro e acelerar.", "O maior veículo."],
+    correct: 0,
+    diff: "Fácil",
+    explanation: "Art. 29, inciso III do CTB: quando nenhuma regra específica se aplica, a preferência é do veículo que vem pela direita do condutor."
+  },
+  {
+    text: "Quando o semáforo passa para a cor amarela, o que um condutor consciente deve fazer?",
+    opts: ["Acelerar para aproveitar o sinal.", "Reduzir a velocidade e preparar-se para parar.", "Parar bruscamente no meio da via.", "Buzinar para os pedestres atravessarem rápido."],
+    correct: 1,
+    diff: "Fácil",
+    explanation: "O sinal amarelo indica que o vermelho vem a seguir. O condutor deve reduzir a velocidade e, se seguro, parar antes da linha de retenção."
+  },
+  {
+    text: "Ao ultrapassar um ciclista, qual é a distância lateral mínima recomendada?",
+    opts: ["0,5 metro", "1,5 metro", "2 metros", "Não há distância mínima definida"],
+    correct: 1,
+    diff: "Fácil",
+    explanation: "A distância lateral mínima de 1,5 m ao ultrapassar ciclistas é recomendada para evitar acidentes por desequilíbrio ou susto do ciclista."
+  },
+  {
+    text: "Um condutor sem nenhuma infração nos últimos 12 meses comete uma infração de natureza leve. Qual penalidade receberá?",
+    opts: ["Multa e 3 pontos na CNH.", "Advertência por escrito (sem multa e sem pontos).", "Suspensão da CNH por 30 dias.", "Multa dobrada por ser primário."],
+    correct: 1,
+    diff: "Intermediário",
+    explanation: "Para infrações leve ou média, se o condutor não teve nenhuma outra infração nos últimos 12 meses, a penalidade de multa é substituída por advertência por escrito."
+  },
+  {
+    text: "Quando o limite de pontos para suspensão da CNH é atingido sem nenhuma infração gravíssima no período de 12 meses?",
+    opts: ["20 pontos", "30 pontos", "40 pontos", "50 pontos"],
+    correct: 2,
+    diff: "Intermediário",
+    explanation: "O condutor tem a CNH suspensa ao atingir: 20 pts (com 2+ infrações gravíssimas), 30 pts (com 1 gravíssima) ou 40 pts (sem nenhuma gravíssima)."
+  },
+  {
+    text: "Em uma rotatória sem sinalização específica, qual é a regra de preferência?",
+    opts: ["Quem entra tem preferência sobre quem circula.", "Quem está circulando dentro da rotatória tem preferência.", "O veículo maior tem preferência.", "Quem buzina primeiro tem preferência."],
+    correct: 1,
+    diff: "Fácil",
+    explanation: "Art. 29, inciso III, alínea b do CTB: em rotatórias, a preferência é de quem já está circulando dentro."
+  },
+  {
+    text: "Qual é a velocidade máxima permitida em vias coletoras urbanas?",
+    opts: ["40 km/h", "50 km/h", "60 km/h", "80 km/h"],
+    correct: 2,
+    diff: "Intermediário",
+    explanation: "Art. 61 do CTB: vias coletoras têm limite de 60 km/h. Local: 40 km/h; Arterial: 80 km/h; Trânsito rápido: 100 km/h."
+  },
+  {
+    text: "Uma criança de 3 anos deve ser transportada em qual dispositivo de retenção infantil?",
+    opts: ["Bebê conforto (de costas para o movimento)", "Cadeirinha (voltada para frente no banco traseiro)", "Assento de elevação", "Cinto de segurança direto"],
+    correct: 1,
+    diff: "Intermediário",
+    explanation: "Crianças de 1 a 4 anos (ou 9-18 kg) devem usar cadeirinha voltada para frente, instalada no banco traseiro e bem presa com o cinto de segurança ou sistema ISOFIX."
+  },
+  {
+    text: "O capacete para uso em motocicletas deve obrigatoriamente ter:",
+    opts: ["Apenas viseira transparente.", "Selo INMETRO.", "Cor clara para visibilidade.", "Sistema de comunicação integrado."],
+    correct: 1,
+    diff: "Fácil",
+    explanation: "O capacete deve ter o selo do INMETRO, que garante que ele passou pelos testes de resistência e segurança exigidos pela legislação brasileira."
+  },
+  {
+    text: "Qual é a conduta correta ao encontrar um sinistro com vítimas no qual equipes de resgate já estão presentes?",
+    opts: ["Parar para ajudar nas operações de resgate.", "Diminuir a velocidade e continuar o percurso sem parar.", "Estacionar o veículo próximo para oferecer suporte.", "Ligar para o SAMU 192 para confirmar o atendimento."],
+    correct: 1,
+    diff: "Intermediário",
+    explanation: "Quando o sinistro já está sendo atendido por equipes de socorro, o condutor deve diminuir a velocidade e continuar, sem parar. Parar causa congestionamentos e pode interferir no atendimento."
+  },
+  {
+    text: "Um motorista vê uma placa de curva perigosa. Qual é a conduta correta?",
+    opts: ["Reduzir a velocidade e manter controle do veículo.", "Frear bruscamente no meio da curva.", "Acelerar para sair logo da curva.", "Ignorar a sinalização, pois conhece a estrada."],
+    correct: 0,
+    diff: "Intermediário",
+    explanation: "A placa de curva perigosa exige que o motorista reduza a velocidade no trecho reto antes da curva, para manter a estabilidade ao entrar nela. Nunca frear dentro da curva."
+  },
+  {
+    text: "O que significa a cor laranja na sinalização temporária?",
+    opts: ["Indica obras, desvios ou eventos temporários na via.", "Que a via é exclusiva para transporte público.", "Que é uma área escolar.", "Que há um ponto turístico adiante."],
+    correct: 0,
+    diff: "Fácil",
+    explanation: "A cor laranja é utilizada exclusivamente para sinalização temporária, indicando obras, desvios ou eventos que alteram temporariamente o fluxo normal da via."
+  },
+  {
+    text: "Qual é a penalidade para o condutor que não prestar socorro a vítima de sinistro quando poderia fazê-lo?",
+    opts: ["Infração grave (5 pts) + multa simples.", "Infração gravíssima (7 pts) + multa 5x + suspensão da CNH + crime de trânsito.", "Advertência por escrito.", "Infração média (4 pts) + multa."],
+    correct: 1,
+    diff: "Difícil",
+    explanation: "Art. 176 do CTB: abandonar vítima = infração gravíssima + multa cinco vezes + suspensão da CNH + recolhimento do documento. Além disso, configura crime de trânsito (Art. 304)."
+  },
+  {
+    text: "Qual é a cor da fumaça do escapamento que indica consumo anormal de óleo do motor?",
+    opts: ["Fumaça preta", "Fumaça azul", "Fumaça branca (com motor quente)", "Fumaça amarela"],
+    correct: 1,
+    diff: "Intermediário",
+    explanation: "Fumaça azul indica que o óleo lubrificante está sendo queimado junto com o combustível. Fumaça preta = falha na combustão. Fumaça branca (motor quente) = vazamento de líquido de arrefecimento."
+  },
+  {
+    text: "Qual é o número mínimo de metros para posicionar o triângulo de sinalização em caso de sinistro?",
+    opts: ["10 metros", "20 metros", "30 metros", "50 metros"],
+    correct: 2,
+    diff: "Intermediário",
+    explanation: "Resolução CONTRAN 36/98: distância mínima legal é de 30 metros da parte traseira do veículo. Em condições adversas (chuva, noite, neblina), recomenda-se dobrar essa distância."
+  },
+  {
+    text: "Dirigir alcoolizado ou sob efeito de substância psicoativa é classificado como que tipo de infração no CTB?",
+    opts: ["Infração grave (5 pts)", "Infração gravíssima (7 pts) com multiplicador x10", "Infração média (4 pts)", "Apenas crime, sem infração administrativa"],
+    correct: 1,
+    diff: "Intermediário",
+    explanation: "Dirigir sob influência de álcool é infração gravíssima com multa multiplicada e suspensão da CNH. É também crime de trânsito com pena de 6 meses a 3 anos de detenção."
+  },
+  {
+    text: "Qual é a primeira ação ao se deparar com um sinistro de trânsito, antes de qualquer atendimento à vítima?",
+    opts: ["Remover imediatamente as vítimas para local seguro.", "Avaliar a cena e garantir que ela seja segura para o socorrista.", "Ligar para o SAMU e aguardar instruções.", "Fotografar a cena para registrar o ocorrido."],
+    correct: 1,
+    diff: "Difícil",
+    explanation: "A avaliação da cena é o primeiro passo obrigatório. O socorrista não treinado pode se tornar mais uma vítima se agir por impulso. Só se aproxime se as condições forem seguras."
+  },
+  {
+    text: "Em caso de queimadura, o que NÃO se deve fazer?",
+    opts: ["Usar água corrente em temperatura ambiente para resfriar.", "Aplicar manteiga, pasta de dente ou outros produtos caseiros.", "Remover anéis e pulseiras antes do inchaço começar.", "Cobrir a área com gaze estéril."],
+    correct: 1,
+    diff: "Fácil",
+    explanation: "Jamais aplicar manteiga, pasta de dente, creme ou qualquer produto caseiro em queimaduras. Esses produtos podem agravar a lesão e causar infecção. Use apenas água corrente em temperatura ambiente."
+  },
+  {
+    text: "Um motociclista inconsciente está usando capacete. O que fazer?",
+    opts: ["Remover imediatamente o capacete para facilitar a respiração.", "Jamais remover o capacete, pois pode agravar lesões na coluna.", "Remover o capacete somente se estiver danificado.", "Remover apenas a viseira do capacete."],
+    correct: 1,
+    diff: "Intermediário",
+    explanation: "Nunca remova o capacete de um motociclista inconsciente, pois isso pode agravar lesões na coluna cervical. Somente profissionais de saúde treinados devem fazê-lo com equipamento adequado."
+  },
+  {
+    text: "O que é a PPD (Permissão para Dirigir)?",
+    opts: ["Um documento permanente para condutores experientes.", "Habilitação provisória válida por 1 ano, com regras especiais.", "Uma multa aplicada a novos condutores.", "Curso extra opcional após a CNH definitiva."],
+    correct: 1,
+    diff: "Fácil",
+    explanation: "A PPD é a habilitação provisória emitida ao candidato aprovado. Tem validade de 1 ano e exige comportamento exemplar: infrações graves, gravíssimas ou reincidência em médias levam à suspensão."
+  },
+  {
+    text: "Qual é o limite de pontos para suspensão da CNH quando o condutor tem 2 ou mais infrações gravíssimas no período de 12 meses?",
+    opts: ["20 pontos", "30 pontos", "40 pontos", "50 pontos"],
+    correct: 0,
+    diff: "Difícil",
+    explanation: "Com 2 ou mais infrações gravíssimas: suspensão ao atingir 20 pts. Com 1 infração gravíssima: 30 pts. Sem nenhuma gravíssima: 40 pts. O limite cai conforme o histórico de infrações graves."
+  },
+  {
+    text: "Qual tipo de placa tem forma de losango amarelo?",
+    opts: ["Placa de regulamentação", "Placa de advertência", "Placa de indicação de serviço", "Placa educativa"],
+    correct: 1,
+    diff: "Fácil",
+    explanation: "As placas de advertência têm formato de losango (diamante) com fundo amarelo e símbolos pretos. Elas alertam sobre perigos ou mudanças à frente, mas não impõem ordens como as de regulamentação."
+  },
+  {
+    text: "Estacionar em vaga destinada a pessoa com deficiência sem credencial que comprove tal condição é:",
+    opts: ["Infração média (4 pts)", "Infração grave (5 pts) + multa", "Infração gravíssima (7 pts) + multa + remoção do veículo", "Apenas advertência escrita"],
+    correct: 2,
+    diff: "Intermediário",
+    explanation: "Art. 181, inciso XVII do CTB: estacionar em vagas de PCD ou idosos sem credencial = infração gravíssima (7 pts) + multa + remoção do veículo."
+  },
+  {
+    text: "Qual é a consequência de dirigir sob influência de álcool ou substância psicoativa MESMO que seja a primeira vez?",
+    opts: ["Apenas multa simples.", "Apenas suspensão da CNH por 30 dias.", "Multa + suspensão da CNH (independentemente de ser a primeira vez).", "Advertência por escrito se for a primeira vez."],
+    correct: 2,
+    diff: "Intermediário",
+    explanation: "Dirigir alcoolizado é infração gravíssima que SEMPRE gera multa e suspensão da CNH, mesmo na primeira ocorrência. Não há benefício de 'primeira vez' para essa infração."
+  },
+  {
+    text: "Quais veículos possuem APENAS placa traseira (sem placa dianteira)?",
+    opts: ["Todos os carros de passeio.", "Motocicletas e motonetas.", "Somente ônibus.", "Apenas caminhões."],
+    correct: 1,
+    diff: "Fácil",
+    explanation: "Art. 115, §6º do CTB: motocicletas e motonetas possuem apenas placa traseira. Todos os outros veículos (carros, caminhões, ônibus) possuem placas dianteira e traseira."
+  },
+  {
+    text: "O que o condutor deve fazer ao ouvir sirene e ver giroflex de ambulância se aproximando em serviço de urgência?",
+    opts: ["Seguir o veículo de emergência para chegar mais rápido.", "Encostar à direita com segurança e parar se necessário.", "Acelerar para liberar a via o mais rápido possível.", "Piscar os faróis para avisar outros condutores."],
+    correct: 1,
+    diff: "Intermediário",
+    explanation: "Art. 29, inciso VII do CTB: ao identificar veículo de emergência com sirene e giroflex ativados, o condutor deve encostar à direita e parar se necessário. Seguir o veículo de emergência é infração grave (5 pts)."
+  },
+  {
+    text: "Emitir fumaça preta ou azul pelo escapamento acima do permitido é uma infração de que tipo?",
+    opts: ["Infração leve", "Infração média", "Infração grave", "Não é infração, apenas questão mecânica"],
+    correct: 2,
+    diff: "Intermediário",
+    explanation: "Art. 231, inciso III do CTB: usar veículo com emissão de poluentes acima do permitido é infração grave. O escapamento livre ou com silenciador defeituoso também é infração grave (Art. 230, XI)."
+  },
+  {
+    text: "O que é a 'visão de túnel' no contexto da direção veicular?",
+    opts: ["Uma técnica de condução em túneis escuros.", "A perda da visão periférica com o aumento da velocidade.", "Uma habilidade de concentração do motorista experiente.", "O efeito de adaptação dos olhos à luz do túnel."],
+    correct: 1,
+    diff: "Intermediário",
+    explanation: "A visão de túnel é o fenômeno em que o condutor concentra toda a atenção em um ponto (geralmente à frente) e perde a percepção lateral. A alta velocidade reduz o campo visual de ~100° a apenas ~30°."
+  },
+  {
+    text: "Ao encontrar um semáforo apagado (sem funcionar), o condutor deve:",
+    opts: ["Avançar normalmente pois o sinal não existe.", "Reduzir a velocidade e usar a regra da preferência pela direita.", "Parar e só avançar quando alguém acionar manualmente.", "Acelerar para criar fluxo e forçar preferência."],
+    correct: 1,
+    diff: "Intermediário",
+    explanation: "Semáforo apagado = tratar como cruzamento sem sinalização. Deve-se reduzir a velocidade e usar a regra geral: preferência para o veículo que vem pela direita do condutor."
+  }
+];
+
+let selectedMode = 10;
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let wrong = 0;
+let answered = false;
+
+function selectMode(n) {
+  selectedMode = n;
+  document.querySelectorAll('.sim-mode-btn:not(.start-btn)').forEach(b => b.classList.remove('active'));
+  document.getElementById('btnMode' + n)?.classList.add('active');
+}
+
+function startQuiz() {
+  // Shuffle and pick
+  const shuffled = [...ALL_QUESTIONS].sort(() => Math.random() - 0.5);
+  currentQuestions = shuffled.slice(0, Math.min(selectedMode, ALL_QUESTIONS.length));
+  currentIndex = 0;
+  score = 0;
+  wrong = 0;
+  answered = false;
+
+  document.querySelector('.sim-header').style.display = 'none';
+  document.getElementById('quizArea').style.display = 'block';
+  document.getElementById('resultArea').style.display = 'none';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = currentQuestions[currentIndex];
+  answered = false;
+
+  // Progress
+  const pct = ((currentIndex) / currentQuestions.length) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('qCounter').textContent = `Questão ${currentIndex + 1} de ${currentQuestions.length}`;
+  document.getElementById('scoreCounter').textContent = `✅ ${score} | ❌ ${wrong}`;
+
+  // Diff badge
+  const diffClass = q.diff === 'Fácil' ? 'diff-facil' : q.diff === 'Intermediário' ? 'diff-medio' : 'diff-dificil';
+
+  // Shuffle options
+  const opts = q.opts.map((o, i) => ({ text: o, idx: i })).sort(() => Math.random() - 0.5);
+  const correctText = q.opts[q.correct];
+
+  const html = `
+    <div class="q-card" id="qCard">
+      <div class="q-num">
+        <span>Questão ${currentIndex + 1}</span>
+        <span class="diff-badge ${diffClass}">${q.diff}</span>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="q-options">
+        ${opts.map((o, i) => `
+          <button class="q-opt" id="opt-${i}" onclick="selectAnswer(${o.idx === q.correct ? 'true' : 'false'}, ${i}, '${correctText.replace(/'/g,"\\'")}')" >
+            ${o.text}
+          </button>
+        `).join('')}
+      </div>
+      <div class="q-explanation" id="explanation">
+        <strong><i class="fa-solid fa-lightbulb"></i> Explicação:</strong><br>${q.explanation}
+      </div>
+    </div>
+  `;
+  document.getElementById('questionContainer').innerHTML = html;
+  document.getElementById('btnNext').disabled = true;
+  document.getElementById('btnShowAns').disabled = false;
+  document.getElementById('btnShowAns').style.display = 'inline-flex';
+}
+
+function selectAnswer(isCorrect, clickedIdx, correctText) {
+  if (answered) return;
+  answered = true;
+
+  if (isCorrect) {
+    score++;
+    document.getElementById(`opt-${clickedIdx}`).classList.add('correct');
+    showToast('✅ Resposta correta!');
+  } else {
+    wrong++;
+    document.getElementById(`opt-${clickedIdx}`).classList.add('wrong');
+    // Highlight correct
+    document.querySelectorAll('.q-opt').forEach(btn => {
+      if (btn.textContent.trim() === correctText.trim()) btn.classList.add('correct');
+    });
+    showToast('❌ Resposta incorreta!');
+  }
+
+  document.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+  document.getElementById('explanation').classList.add('visible');
+  document.getElementById('btnNext').disabled = false;
+  document.getElementById('btnShowAns').disabled = true;
+  document.getElementById('scoreCounter').textContent = `✅ ${score} | ❌ ${wrong}`;
+}
+
+function showAnswer() {
+  if (answered) return;
+  answered = true;
+  wrong++;
+  const q = currentQuestions[currentIndex];
+  const correctText = q.opts[q.correct];
+  document.querySelectorAll('.q-opt').forEach(btn => {
+    if (btn.textContent.trim() === correctText.trim()) btn.classList.add('correct');
+    btn.disabled = true;
+  });
+  document.getElementById('explanation').classList.add('visible');
+  document.getElementById('btnNext').disabled = false;
+  document.getElementById('btnShowAns').disabled = true;
+  document.getElementById('scoreCounter').textContent = `✅ ${score} | ❌ ${wrong}`;
+  showToast('💡 Resposta revelada!');
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= currentQuestions.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('resultArea').style.display = 'block';
+
+  const total = currentQuestions.length;
+  const pct = Math.round((score / total) * 100);
+
+  document.getElementById('resultPercent').textContent = pct + '%';
+  document.getElementById('resultPercent').className = 'result-score ' + (pct >= 70 ? 'great' : pct >= 50 ? 'ok' : 'bad');
+  document.getElementById('rCorrect').textContent = score;
+  document.getElementById('rWrong').textContent = wrong;
+  document.getElementById('rTotal').textContent = total;
+
+  let emoji, label, msg;
+  if (pct >= 90) { emoji = '🏆'; label = 'Excelente! Nota máxima!'; msg = 'Parabéns! Você está mais que preparado para a prova. Revise rapidamente os pontos principais e durma bem. Amanhã é sucesso!'; }
+  else if (pct >= 70) { emoji = '✅'; label = 'Aprovado! Bom resultado!'; msg = `Você passou na nota de corte (70%). Revise os ${wrong} erros, preste atenção nas explicações e refaça o simulado para consolidar.`; }
+  else if (pct >= 50) { emoji = '⚠️'; label = 'Quase lá! Precisa revisar.'; msg = 'Você está perto, mas ainda precisa reforçar alguns tópicos. Releia os cards de conteúdo e tente o simulado completo de 30 questões!'; }
+  else { emoji = '📚'; label = 'Precisa estudar mais!'; msg = 'Não desanime! Revise os módulos de conteúdo com calma, especialmente Legislação e Sinalização. Você consegue!'; }
+
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultLabel').textContent = label;
+  document.getElementById('resultMsg').textContent = msg;
+}
+
+function restartQuiz() {
+  startQuiz();
+}
+
+function changeMode() {
+  document.querySelector('.sim-header').style.display = 'block';
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('resultArea').style.display = 'none';
+}
+
+// Init default mode selection
+selectMode(10);
+</script>
+</body>
+</html>
